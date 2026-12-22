@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: keymotors-web
+    runtime: node
+    plan: free
+    healthCheckPath: /api/health
+    buildCommand: npm --prefix client install && npm --prefix server install && npm --prefix client run build && npm --prefix server run prisma:generate && npm --prefix server run build
+    startCommand: npm --prefix server run prisma:push && npm --prefix server run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: JWT_SECRET
+        generateValue: true

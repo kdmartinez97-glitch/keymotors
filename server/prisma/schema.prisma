@@ -1,0 +1,255 @@
+// Prisma Schema for KEYMOTORS
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id             Int             @id @default(autoincrement())
+  email          String          @unique
+  password       String
+  role           String          @default("CLIENTE") // "ADMIN" o "CLIENTE"
+  status         String          @default("ACTIVO")  // "ACTIVO" o "INACTIVO"
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  cliente        Cliente?
+  notificaciones Notificacion[]
+  auditorias     Auditoria[]
+}
+
+model Cliente {
+  id                 Int           @id @default(autoincrement())
+  usuarioId          Int           @unique
+  usuario            Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  nombre             String
+  apellidos          String
+  telefono           String
+  direccion          String?
+  ciudad             String?
+  documentoIdentidad String?
+  licenciaConducir   String?
+  fotoCredencial     String?
+  fotoLicencia       String?
+  puntosFidelidad    Int           @default(100)
+  nivelMembresia     String        @default("CLASSIC") // CLASSIC, GOLD, PLATINUM, BLACK
+  avatarUrl          String?
+  fechaRegistro      DateTime      @default(now())
+
+  reservaciones      Reservacion[]
+  testimonios        Testimonio[]
+}
+
+model CategoriaVehiculo {
+  id          Int        @id @default(autoincrement())
+  nombre      String     @unique
+  descripcion String
+  icono       String?
+  orden       Int        @default(1)
+
+  vehiculos   Vehiculo[]
+}
+
+model Vehiculo {
+  id                 Int               @id @default(autoincrement())
+  marca              String
+  modelo             String
+  anio               Int
+  placas             String            @unique
+  vin                String            @unique
+  categoriaId        Int
+  categoria          CategoriaVehiculo @relation(fields: [categoriaId], references: [id])
+  kilometraje        Int               @default(0)
+  transmision        String            @default("AUTOMATICA") // MANUAL, AUTOMATICA
+  combustible        String            @default("GASOLINA")   // GASOLINA, DIESEL, HIBRIDO, ELECTRICO
+  capacidadPasajeros Int               @default(5)
+  capacidadMaletas   Int               @default(3)
+  precioPorDia       Float
+  precio12Horas      Float             @default(900)
+  precioHoraExtra    Float             @default(100)
+  depositoGarantia   Float
+  estado             String            @default("DISPONIBLE") // DISPONIBLE, RESERVADO, EN_USO, MANTENIMIENTO, FUERA_SERVICIO
+  permiteConChofer   Boolean           @default(true)
+  permiteSinChofer   Boolean           @default(true)
+  imagenPrincipal    String
+  imagenesJson       String            @default("[]")
+  caracteristicasJson String           @default("[]")
+  equipamientoJson   String            @default("[]")
+  seguroVigencia     String?
+  polizaSeguro       String?
+  fechaAdquisicion   String?
+  costoAdquisicion   Float?
+  observaciones      String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  reservaciones      Reservacion[]
+  mantenimientos     Mantenimiento[]
+  gastos             Gasto[]
+}
+
+model Chofer {
+  id                 Int           @id @default(autoincrement())
+  nombre             String
+  apellidos          String
+  telefono           String
+  email              String
+  numeroLicencia     String        @unique
+  tipoLicencia       String        @default("Tipo E (Transporte Ejecutivo)")
+  vigenciaLicencia   String
+  fechaContratacion  String
+  estado             String        @default("DISPONIBLE") // DISPONIBLE, ASIGNADO, DESCANSO, INACTIVO
+  tarifaPorDia       Float         @default(650.0)
+  comisionPorcentaje Float         @default(15.0)
+  fotografiaUrl      String?
+  observaciones      String?
+  totalServicios     Int           @default(0)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  reservaciones      Reservacion[]
+}
+
+model Reservacion {
+  id                   Int           @id @default(autoincrement())
+  codigoReservacion    String        @unique
+  clienteId            Int
+  cliente              Cliente       @relation(fields: [clienteId], references: [id])
+  vehiculoId           Int
+  vehiculo             Vehiculo      @relation(fields: [vehiculoId], references: [id])
+  choferId             Int?
+  chofer               Chofer?       @relation(fields: [choferId], references: [id])
+  fechaInicio          String
+  fechaFin             String
+  lugarRecogida        String
+  lugarDevolucion      String
+  conChofer            Boolean       @default(false)
+  numDias              Int           @default(1)
+  precioDia            Float
+  costoChofer          Float         @default(0.0)
+  serviciosAdicionales String        @default("{}") // JSON
+  subtotal             Float
+  descuento            Float         @default(0.0)
+  total                Float
+  depositoRequerido    Float
+  estado               String        @default("PENDIENTE") // PENDIENTE, EN_REVISION, CONFIRMADA, PREPARACION, EN_CURSO, FINALIZADA, CANCELADA
+  notasCliente         String?
+  motivoCancelacion    String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  pagos                Pago[]
+}
+
+model Pago {
+  id             Int         @id @default(autoincrement())
+  reservacionId  Int
+  reservacion    Reservacion @relation(fields: [reservacionId], references: [id], onDelete: Cascade)
+  monto          Float
+  concepto       String
+  metodoPago     String      @default("TARJETA") // TARJETA, TRANSFERENCIA, EFECTIVO
+  referencia     String?
+  estado         String      @default("COMPLETADO") // PENDIENTE, COMPLETADO, RECHAZADO, REEMBOLSADO
+  fechaPago      DateTime    @default(now())
+  comprobanteUrl String?
+}
+
+model Gasto {
+  id             Int       @id @default(autoincrement())
+  vehiculoId     Int?
+  vehiculo       Vehiculo? @relation(fields: [vehiculoId], references: [id])
+  categoria      String    // GASOLINA, MANTENIMIENTO, REPARACION, SEGURO, SUELDO_CHOFER, COMISION, LAVADO, OTRO
+  importe        Float
+  fecha          String
+  descripcion    String
+  metodoPago     String    @default("TRANSFERENCIA")
+  comprobanteUrl String?
+  proveedor      String?
+  registradoPor  String    @default("Admin")
+  createdAt      DateTime  @default(now())
+}
+
+model Mantenimiento {
+  id                  Int      @id @default(autoincrement())
+  vehiculoId          Int
+  vehiculo            Vehiculo @relation(fields: [vehiculoId], references: [id], onDelete: Cascade)
+  tipo                String   // PREVENTIVO, CORRECTIVO, CAMBIO_ACEITE, FRENOS, NEUMATICOS
+  fecha               String
+  kilometraje         Int
+  costo               Float
+  taller              String
+  descripcion         String
+  comprobanteUrl      String?
+  proximoServicioKm   Int?
+  proximoServicioFecha String?
+  estado              String   @default("REALIZADO") // PROGRAMADO, EN_PROCESO, REALIZADO
+  createdAt           DateTime @default(now())
+}
+
+model Promocion {
+  id                  Int      @id @default(autoincrement())
+  titulo              String
+  descripcion         String
+  codigoCupon         String   @unique
+  porcentajeDescuento Float    @default(0.10)
+  montoDescuento      Float?
+  fechaInicio         String
+  fechaFin            String
+  activo              Boolean  @default(true)
+  condiciones         String
+  imagenUrl           String?
+  createdAt           DateTime @default(now())
+}
+
+model Testimonio {
+  id               Int      @id @default(autoincrement())
+  clienteId        Int
+  cliente          Cliente  @relation(fields: [clienteId], references: [id])
+  vehiculoRentado  String
+  calificacion     Int      @default(5)
+  comentario       String
+  fechaExperiencia String
+  verificado       Boolean  @default(true)
+  publicado        Boolean  @default(true)
+  createdAt        DateTime @default(now())
+}
+
+model MensajeContacto {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String
+  telefono  String
+  asunto    String
+  mensaje   String
+  respondido Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Notificacion {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  titulo    String
+  mensaje   String
+  tipo      String   @default("INFO") // INFO, ALERTA, EXITO, ADVERTENCIA
+  leido     Boolean  @default(false)
+  enlace    String?
+  createdAt DateTime @default(now())
+}
+
+model Auditoria {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+  accion    String
+  modulo    String
+  detalles  String
+  ip        String?
+  createdAt DateTime @default(now())
+}
+

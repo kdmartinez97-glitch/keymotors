@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+client/dist/
+server/dist/
+
+# Environment & local databases
+server/.env
+server/prisma/*.db
+server/prisma/*.db-journal
+server/prisma/*.db-shm
+server/prisma/*.db-wal
+server/uploads/documents/*
+!server/uploads/documents/.gitkeep
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.qodo/

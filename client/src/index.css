@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+}
+
+/* Superficies corporativas limpias (usadas en portales y modales) */
+.glass-panel {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: #182235;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Acentos sutiles */
+.glow-effect {
+  box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.25);
+}
+
+.glow-border {
+  border-color: rgba(29, 78, 216, 0.5);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.16);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1D4ED8;
+}
+
+
+/* ==========================================================================
+   Tema Blanco Ejecutivo (.portal-light) — Panel Administrativo y Portal Cliente
+   ========================================================================== */
+.portal-light {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  color-scheme: light;
+}
+
+.portal-light ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+.portal-light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+.portal-light ::-webkit-scrollbar-thumb:hover {
+  background: #1D4ED8;
+}
+
+/* Header y Barra Superior */
+.portal-light header,
+.portal-light .glass-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Paneles, Tarjetas y Modales en Blanco Puro */
+.portal-light .glass-panel,
+.portal-light .glass-card,
+.portal-light .bg-slate-900,
+.portal-light .bg-navy-900,
+.portal-light .bg-navy-900\/90,
+.portal-light .bg-slate-900\/60,
+.portal-light .bg-slate-900\/80,
+.portal-light .bg-slate-900\/90 {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+/* Lienzo e Interiores Suaves */
+.portal-light .bg-dark-bg,
+.portal-light .bg-navy-950,
+.portal-light .bg-slate-950,
+.portal-light .bg-navy-950\/40,
+.portal-light .bg-navy-950\/50,
+.portal-light .bg-navy-950\/60,
+.portal-light .bg-navy-950\/70,
+.portal-light .bg-navy-950\/80,
+.portal-light .bg-navy-950\/90,
+.portal-light .bg-slate-950\/80,
+.portal-light .bg-white\/5,
+.portal-light .bg-white\/\[0\.03\] {
+  background-color: #F8FAFC !important;
+}
+
+.portal-light .bg-navy-800,
+.portal-light .bg-slate-800,
+.portal-light .bg-navy-700,
+.portal-light .bg-slate-700,
+.portal-light .bg-white\/10 {
+  background-color: #F1F5F9 !important;
+}
+
+.portal-light aside {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+.portal-light thead {
+  background-color: #F8FAFC !important;
+}
+
+/* Backdrops de modales y etiquetas sobre fotografías (se mantienen oscuros traslúcidos) */
+.portal-light.fixed.inset-0,
+.portal-light .fixed.inset-0 {
+  background-color: rgba(15, 23, 42, 0.52) !important;
+}
+
+.portal-light .bg-slate-900\/85 {
+  background-color: rgba(15, 23, 42, 0.86) !important;
+  color: #FFFFFF !important;
+}
+
+/* Bordes y Divisores */
+.portal-light .border-white\/5,
+.portal-light .border-white\/10,
+.portal-light .border-white\/15,
+.portal-light .border-white\/20,
+.portal-light .border-slate-800,
+.portal-light .border-slate-700 {
+  border-color: #E2E8F0 !important;
+}
+
+.portal-light .divide-white\/5 > :not([hidden]) ~ :not([hidden]),
+.portal-light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E2E8F0 !important;
+}
+
+/* Estados Hover en Superficies Claras */
+.portal-light .hover\:bg-white\/5:hover,
+.portal-light .hover\:bg-white\/\[0\.03\]:hover,
+.portal-light .hover\:bg-white\/10:hover,
+.portal-light .hover\:bg-slate-800:hover,
+.portal-light .hover\:bg-slate-700:hover,
+.portal-light .hover\:bg-navy-800:hover,
+.portal-light .hover\:bg-navy-700:hover {
+  background-color: #F1F5F9 !important;
+}
+
+.portal-light .hover\:text-white:hover {
+  color: #0F172A !important;
+}
+
+/* Campos de Formulario */
+.portal-light input:not([type="checkbox"]):not([type="radio"]),
+.portal-light select,
+.portal-light textarea {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+  color-scheme: light !important;
+}
+
+.portal-light input:not([type="checkbox"]):not([type="radio"])::placeholder,
+.portal-light textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+.portal-light input:not([type="checkbox"]):not([type="radio"]):focus,
+.portal-light select:focus,
+.portal-light textarea:focus {
+  border-color: #1D4ED8 !important;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+/* Tipografía y Acentos de Alto Contraste sobre Blanco */
+.portal-light .text-white,
+.portal-light .text-slate-100 {
+  color: #0F172A !important;
+}
+
+.portal-light .text-slate-200 {
+  color: #1E293B !important;
+}
+
+.portal-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.portal-light .text-slate-400,
+.portal-light .text-slate-500 {
+  color: #64748B !important;
+}
+
+.portal-light .text-blue-100,
+.portal-light .text-blue-200,
+.portal-light .text-blue-200\/80,
+.portal-light .text-blue-300,
+.portal-light .text-blue-400,
+.portal-light .text-electric-glow {
+  color: #1D4ED8 !important;
+}
+
+.portal-light .text-emerald-100,
+.portal-light .text-emerald-300,
+.portal-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.portal-light .text-amber-100,
+.portal-light .text-amber-300,
+.portal-light .text-amber-400 {
+  color: #B45309 !important;
+}
+
+.portal-light .text-rose-200,
+.portal-light .text-rose-300,
+.portal-light .text-rose-400 {
+  color: #BE123C !important;
+}
+
+.portal-light .text-cyan-100,
+.portal-light .text-cyan-300,
+.portal-light .text-cyan-400 {
+  color: #0E7490 !important;
+}
+
+.portal-light .text-indigo-300 {
+  color: #4338CA !important;
+}
+
+.portal-light .text-violet-100,
+.portal-light .text-violet-300 {
+  color: #6D28D9 !important;
+}
+
+/* Mantener texto blanco en botones sólidos, pestañas activas y etiquetas sobre fotos */
+.portal-light :is(.bg-electric, .bg-blue-600, .bg-blue-500, .bg-emerald-600, .bg-emerald-500, .bg-rose-600, .bg-rose-500, .bg-amber-600, .bg-amber-700, .bg-cyan-600, .bg-orange-600, .bg-slate-900\/85),
+.portal-light :is(.bg-electric, .bg-blue-600, .bg-blue-500, .bg-emerald-600, .bg-emerald-500, .bg-rose-600, .bg-rose-500, .bg-amber-600, .bg-amber-700, .bg-cyan-600, .bg-orange-600, .bg-slate-900\/85) :is(span, p, strong, svg, .text-white, .text-slate-100, .text-slate-200) {
+  color: #FFFFFF !important;
+}
+
+.portal-light :is(.bg-electric, .bg-blue-600, .bg-emerald-600, .bg-rose-600, .bg-amber-600):hover {
+  color: #FFFFFF !important;
+}
+
+.portal-light .bg-electric .bg-white\/20 {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
